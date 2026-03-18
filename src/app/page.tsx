@@ -1,113 +1,311 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import Button from '@/components/ui/Button';
+import { LogoIcon, MenuIcon, XIcon, CalculatorIcon, ScaleIcon, TrendingDownIcon, CheckCircleIcon, ArrowRightIcon, BoxIcon, DollarIcon, TruckIcon, LayersIcon } from '@/components/ui/Icons';
+import { weightTiers } from '@/data/mockData';
+
+export default function HomePage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const features = [
+    {
+      icon: ScaleIcon,
+      title: 'Precios por Peso',
+      description: 'Sistema de tarifas escalonadas que reduce el costo por kg a medida que aumenta el peso total.',
+    },
+    {
+      icon: CalculatorIcon,
+      title: 'Cálculo Preciso',
+      description: 'Incluye todos los costos: producto, envío, impuestos, aranceles y gastos de aduana.',
+    },
+    {
+      icon: TrendingDownIcon,
+      title: 'Optimiza Costos',
+      description: 'Visualiza cómo ahorrar combinando envíos para alcanzar mejores tarifas por volumen.',
+    },
+    {
+      icon: LayersIcon,
+      title: 'Configurable',
+      description: 'Actualiza fácilmente tarifas, impuestos y variables de cálculo según tus necesidades.',
+    },
+  ];
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">src/app/page.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:size-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+    <div className="min-h-screen bg-slate-50">
+      {/* Navbar */}
+      <nav className="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                <CalculatorIcon className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-xl font-bold">
+                <span className="gradient-text">Calc</span>
+                <span className="text-secondary">Import</span>
+              </span>
+            </Link>
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#features" className="text-slate-600 hover:text-primary transition-colors">Características</a>
+              <a href="#pricing" className="text-slate-600 hover:text-primary transition-colors">Tarifas</a>
+              <Link href="/login"><Button variant="outline" size="sm">Iniciar Sesión</Button></Link>
+              <Link href="/calculator"><Button size="sm">Calcular Ahora</Button></Link>
+            </div>
+            <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              {mobileMenuOpen ? <XIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
-      </div>
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-white border-t px-4 py-4 space-y-4">
+            <a href="#features" className="block text-slate-600 py-2">Características</a>
+            <a href="#pricing" className="block text-slate-600 py-2">Tarifas</a>
+            <Link href="/login"><Button variant="outline" className="w-full">Iniciar Sesión</Button></Link>
+            <Link href="/calculator"><Button className="w-full">Calcular Ahora</Button></Link>
+          </div>
+        )}
+      </nav>
 
-      <div className="relative z-[-1] flex place-items-center before:absolute before:h-[300px] before:w-full before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-full after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 sm:before:w-[480px] sm:after:w-[240px] before:lg:h-[360px]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary/10 rounded-full text-secondary text-sm font-medium mb-6">
+                <TrendingDownIcon className="w-4 h-4" />
+                Ahorra hasta 48% en envíos por volumen
+              </div>
+              <h1 className="text-4xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+                Calculadora de{' '}
+                <span className="gradient-text">Importaciones</span>{' '}
+                Inteligente
+              </h1>
+              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                Calcula el costo total de tus importaciones con precisión. Sistema de precios escalonados por peso que te permite ahorrar más en cargas mayores.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/calculator">
+                  <Button size="lg" className="w-full sm:w-auto">
+                    Comenzar a Calcular
+                    <ArrowRightIcon className="w-5 h-5" />
+                  </Button>
+                </Link>
+                <Link href="#pricing">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                    Ver Tarifas
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <Image
+                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop"
+                  alt="Importaciones y logística"
+                  width={800}
+                  height={600}
+                  className="w-full"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+              </div>
+              {/* Floating Card */}
+              <div className="absolute -left-8 bottom-1/4 bg-white rounded-xl shadow-lg p-4 hidden lg:block">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                    <TrendingDownIcon className="w-6 h-6 text-secondary" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-slate-900">-48%</div>
+                    <div className="text-sm text-slate-500">Ahorro máximo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div className="mb-32 grid text-center lg:mb-0 lg:w-full lg:max-w-5xl lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Docs{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
+      {/* Weight Tiers Section */}
+      <section id="pricing" className="py-20 bg-gradient-primary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+              Tarifas Escalonadas por Peso
+            </h2>
+            <p className="text-lg text-white/80 max-w-2xl mx-auto">
+              Mientras más peso, mejor precio. Optimiza tus envíos y ahorra en cada importación.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {weightTiers.map((tier, index) => (
+              <div
+                key={tier.id}
+                className={`bg-white rounded-2xl p-6 ${index === 3 ? 'ring-4 ring-secondary ring-offset-4' : ''}`}
+              >
+                <div className={`tier-badge tier-${index + 1} mb-4`}>{tier.label}</div>
+                <div className="text-4xl font-bold text-slate-900 mb-2">
+                  ${tier.pricePerKg.toFixed(2)}
+                  <span className="text-lg font-normal text-slate-500">/kg</span>
+                </div>
+                <div className="text-slate-600 mb-4">
+                  {tier.minWeight} - {tier.maxWeight ? `${tier.maxWeight} kg` : '+ kg'}
+                </div>
+                {tier.discount > 0 && (
+                  <div className="flex items-center gap-2 text-secondary">
+                    <TrendingDownIcon className="w-4 h-4" />
+                    <span className="font-semibold">{tier.discount}% de descuento</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 lg:py-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
+              Todo lo que Necesitas para{' '}
+              <span className="gradient-text">Calcular Importaciones</span>
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Una herramienta completa que considera todos los factores para darte el costo real de tu mercadería.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <div key={index} className="card p-6 text-center group">
+                  <div className="w-14 h-14 bg-gradient-primary rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <Icon className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{feature.title}</h3>
+                  <p className="text-slate-600 text-sm">{feature.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* What's Included Section */}
+      <section className="py-20 bg-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-6">
+                Cálculo Completo de{' '}
+                <span className="gradient-text">Costos de Importación</span>
+              </h2>
+              <p className="text-lg text-slate-600 mb-8">
+                Nuestra calculadora incluye todos los elementos necesarios para determinar el costo final de tu mercadería importada.
+              </p>
+              <div className="space-y-4">
+                {[
+                  'Costo del producto (cantidad x precio unitario)',
+                  'Costo de envío por peso con tarifa escalonada',
+                  'IVA y aranceles de importación',
+                  'Gastos de despacho aduanero',
+                  'Seguro de mercadería',
+                  'Tasas estadísticas',
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <CheckCircleIcon className="w-6 h-6 text-secondary flex-shrink-0" />
+                    <span className="text-slate-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8">
+                <Link href="/calculator">
+                  <Button size="lg">
+                    Probar Calculadora
+                    <ArrowRightIcon className="w-5 h-5" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            <div className="relative">
+              <Image
+                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop"
+                alt="Cálculo de costos"
+                width={800}
+                height={600}
+                className="rounded-2xl shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-dark">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
+            Comienza a Calcular tus Importaciones
           </h2>
-          <p className="m-0 max-w-[30ch] text-sm opacity-50">
-            Find in-depth information about Next.js features and API.
+          <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
+            Herramienta gratuita para calcular el costo total de tus importaciones con precisión y transparencia.
           </p>
-        </a>
+          <Link href="/calculator">
+            <Button size="lg" variant="secondary">
+              Usar Calculadora Gratis
+              <ArrowRightIcon className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Learn{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-sm opacity-50">
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Templates{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-sm opacity-50">
-            Explore starter templates for Next.js.
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className="mb-3 text-2xl font-semibold">
-            Deploy{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className="m-0 max-w-[30ch] text-balance text-sm opacity-50">
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                  <CalculatorIcon className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-xl font-bold">CalcImport</span>
+              </div>
+              <p className="text-slate-400 text-sm">
+                Calculadora de importaciones con lógica de precios escalonada por peso.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Herramientas</h4>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><Link href="/calculator" className="hover:text-white transition-colors">Calculadora</Link></li>
+                <li><Link href="/history" className="hover:text-white transition-colors">Historial</Link></li>
+                <li><Link href="/settings" className="hover:text-white transition-colors">Configuración</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Información</h4>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><a href="#pricing" className="hover:text-white transition-colors">Tarifas</a></li>
+                <li><a href="#features" className="hover:text-white transition-colors">Características</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Soporte</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Legal</h4>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><a href="#" className="hover:text-white transition-colors">Privacidad</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Términos</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-slate-800 pt-8 text-center text-slate-400 text-sm">
+            <p>&copy; 2026 CalcImport. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
